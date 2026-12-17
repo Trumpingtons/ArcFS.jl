@@ -1,5 +1,5 @@
-# The vignette of ArcFS.jl, written by Pollis (Compose > New Methods > Package and Publish) and shown in
-# Help > Documentation > Vignettes once the package is installed.
+# The vignette of ArcFS.jl, written by Pollis (Package and Publish, on the page of an article method) and shown in
+# Help > Documentation > Package Vignettes once the package is installed.
 
 article = "https://doi.org/10.1214/aos/1024691079"
 author = "Antonio Saragga Seabra"
@@ -12,4 +12,4 @@ repository = "https://github.com/Trumpingtons/ArcFS.jl"
 source = "ArcFS.tex"
 title = "arc-fs: adaptive resampling with pruned trees"
 topic = "Boosting"
-version = "0.2.0"
+version = "0.2.1"

@@ -1,4 +1,4 @@
-# Made by Pollis (Compose > New Methods > Package and Publish) from method.toml: change the method, not this file.
+# Made by Pollis (Package and Publish, on the page of an article method) from method.toml: change the method, not this file.
 using Test, CSV, Downloads, Tables, ArcFS
 
 const DATA = joinpath(@__DIR__, "data")
@@ -22,15 +22,16 @@ function target(file)
 	return rows, string.(columns[2:end]), values
 end
 
-"Tests each printed value against the result rounded to the digits printed."
-function check(result, file, tolerance)
+"Tests each printed value against the result rounded to the digits printed, but the untested cells, each (row label, column name)."
+function check(result, file, tolerance, untested = Tuple{String, String}[])
 	rows, columns, values = target(file)
 	result = result isa AbstractVecOrMat ? result : Tables.matrix(result)
 	result = reshape(result, size(result, 1), :)
 	@test size(result) == size(values)
+	@test isempty(setdiff(untested, [(row, column) for row in rows for column in columns]))
 	for i in axes(values, 1), j in axes(values, 2)
 		printed = values[i, j]
-		(printed === nothing || isempty(printed)) && continue
+		(printed === nothing || isempty(printed) || (rows[i], columns[j]) in untested) && continue
 		mantissa, exponent = occursin(r"[eE]", printed) ? split(printed, r"[eE]") : (printed, "0")
 		digits = (occursin('.', mantissa) ? length(split(mantissa, '.')[2]) : 0) - parse(Int, exponent)
 		published = parse(Float64, printed)
