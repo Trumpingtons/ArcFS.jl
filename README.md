@@ -17,10 +17,6 @@ trees, weights = arcfs(X[1:600, :], y[1:600], 50, Xoshiro(1))
 mean(vote(trees, X[601:end, :], 2; weights) .!= y[601:end])  # the test error
 ```
 
-## Vignette
-
-[arc-fs: adaptive resampling with pruned trees](vignette/ArcFS.tex), its LaTeX source: Pollis compiles it in Help > Documentation > Package Vignettes.
-
 ## License
 
 MIT (see [LICENSE](LICENSE)).
